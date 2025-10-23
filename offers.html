@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers | DriveIndia</title>
+
+  <!-- Bootstrap + AOS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(0,0,0,0.85) !important;
+      backdrop-filter: blur(10px);
+    }
+    .navbar-brand { font-weight:700; color:#ffc107 !important; letter-spacing:1px; }
+    .nav-link { color:#fff !important; transition:0.3s; }
+    .nav-link:hover { color:#ffc107 !important; }
+
+    /* Header */
+    .offers-header {
+      background: url('images/Park-and-Sell-1200x350.avif') center/cover no-repeat;
+      height: 60vh;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; text-align:center; color:white;
+    }
+    .offers-header::after {
+      content:""; position:absolute; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .offers-header h1 {
+      position:relative; z-index:2;
+      font-size:2.8rem; font-weight:700;
+      color:#ffc107;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow:0 0 10px #ffc107,0 0 20px #ffca28; }
+      to { text-shadow:0 0 25px #fff176,0 0 40px #fbc02d; }
+    }
+
+    /* Offers Section */
+    .offers-section {
+      padding: 80px 10%;
+      margin-top:-60px;
+    }
+    .offer-card {
+      background: rgba(255,255,255,0.85);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 8px 25px rgba(0,0,0,0.15);
+      transition:0.4s;
+    }
+    .offer-card:hover { transform:translateY(-5px); box-shadow:0 12px 30px rgba(0,0,0,0.2); }
+    .offer-card img { width:100%; height:220px; object-fit:cover; }
+    .offer-details { padding:20px; }
+    .offer-details h5 { font-weight:600; margin-bottom:10px; }
+    .offer-details p { color:#555; font-size:0.95rem; }
+    .btn-book { background:#ffc107; border:none; border-radius:25px; padding:8px 25px; font-weight:600; transition:0.3s; }
+    .btn-book:hover { background:#ffb300; transform:scale(1.05); }
+
+    /* Footer */
+    .footer {
+      background:#111; color:#eee; padding:60px 0 20px;
+    }
+    .footer h5 { color:#ffc107; font-weight:600; margin-bottom:20px; }
+    .footer p, .footer a { color:#ccc; font-size:0.95rem; text-decoration:none; }
+    .footer a:hover { color:#ffc107; }
+    .footer .social-icons a { display:inline-block; margin-right:15px; font-size:1.3rem; color:#ccc; transition:0.3s; }
+    .footer .social-icons a:hover { color:#ffc107; transform:translateY(-2px); }
+    .footer hr { border-color: rgba(255,255,255,0.2); margin:30px 0; }
+    .footer-bottom { text-align:center; color:#bbb; font-size:0.85rem; }
+
+    @media(max-width:450px){
+      .offers-header h1{ font-size:1.8rem; }
+      .offer-card img{ height:180px; }
+      .offers-section{ padding:50px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">DriveIndia</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navmenu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="cars.html" class="nav-link">Cars</a></li>
+          <li class="nav-item"><a href="offers.html" class="nav-link">Offers</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="book.html" class="nav-link active text-warning">Book Test Drive</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="offers-header" data-aos="fade-up">
+    <h1>🔥 Limited-Time Deals & Park & Sell Offers</h1>
+  </section>
+
+  <!-- Offers Section -->
+  <section class="offers-section container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="fw-bold">Check Out Our Exciting Offers</h2>
+      <p class="text-muted">Park, sell, or drive home your dream car at unbeatable prices!</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="offer-card">
+          <img src="images/2024-Hyundai-Creta-Rendered-1.jpg" alt="Hyundai Creta">
+          <div class="offer-details">
+            <h5>Hyundai Creta - Park & Sell Deal</h5>
+            <p>₹80,000 OFF + Free Insurance + Accessories worth ₹25,000. Limited time only!</p>
+            <button class="btn btn-book w-100">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="offer-card">
+          <img src="images/punch-ev-exterior-right-front-three-quarter-4.avif" alt="Tata Punch">
+          <div class="offer-details">
+            <h5>Tata Punch - Festive Offer</h5>
+            <p>₹50,000 Cash Discount + ₹10,000 Exchange Bonus + 1 Year Free Service!</p>
+            <button class="btn btn-book w-100">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+        <div class="offer-card">
+          <img src="images/swidft.jpg" alt="Maruti Swift">
+          <div class="offer-details">
+            <h5>Maruti Swift - Exchange Carnival</h5>
+            <p>Up to ₹60,000 OFF + 0% Interest Finance + Free 3-Year Warranty.</p>
+            <button class="btn btn-book w-100">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="300">
+      <a href="contact.html" class="btn btn-warning px-4 py-2">Contact Us for More Deals</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h5>About DriveIndia</h5>
+          <p>DriveIndia is India’s fastest-growing car dealership network, offering trusted new and used cars from top Indian brands. We ensure transparency, fair pricing, and premium service.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <a href="#">Home</a><br>
+          <a href="#">Cars</a><br>
+          <a href="#">Offers</a><br>
+          <a href="#">About Us</a><br>
+          <a href="#">Contact</a>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact Us</h5>
+          <p>📍 Bengaluru, Karnataka, India</p>
+          <p>📞 +91 98765 43210</p>
+          <p>📧 info@driveindia.in</p>
+          <div class="social-icons mt-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <div class="footer-bottom">
+        © 2025 DriveIndia | Designed with ❤️ in India 🇮🇳
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
